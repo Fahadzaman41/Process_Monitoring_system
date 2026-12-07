@@ -230,8 +230,8 @@ window.PMD = (function () {
     // ---- Chart.js dark defaults ---------------------------------------------------
     function chartDefaults() {
         if (!window.Chart) return;
-        Chart.defaults.color = '#475467';
-        Chart.defaults.borderColor = 'rgba(16, 24, 40, 0.10)';
+        Chart.defaults.color = '#425466';
+        Chart.defaults.borderColor = 'rgba(20, 43, 69, 0.12)';
         Chart.defaults.font.family = '"Segoe UI", system-ui, -apple-system, sans-serif';
         Chart.defaults.font.size = 12;
         Chart.defaults.plugins.legend.labels.boxWidth = 12;
@@ -241,12 +241,12 @@ window.PMD = (function () {
     }
 
     const CHART_COLORS = {
-        primary: '#175CD3',
-        primaryFill: 'rgba(23, 92, 211, 0.14)',
-        success: '#067647',
-        successFill: 'rgba(6, 118, 71, 0.14)',
-        warning: '#B54708',
-        warningFill: 'rgba(181, 71, 8, 0.14)',
+        primary: '#0B7285',
+        primaryFill: 'rgba(11, 114, 133, 0.14)',
+        success: '#147D64',
+        successFill: 'rgba(20, 125, 100, 0.14)',
+        warning: '#946200',
+        warningFill: 'rgba(148, 98, 0, 0.14)',
         danger: '#B42318',
         dangerFill: 'rgba(180, 35, 24, 0.14)',
         purple: '#6941C6',
