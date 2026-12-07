@@ -1,0 +1,62 @@
+digraph Architecture {
+    rankdir=TB;
+    graph [fontname="Helvetica", bgcolor="white", nodesep=0.45, ranksep=0.55];
+    node  [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", color="#37474F"];
+    edge  [fontname="Helvetica", fontsize=9, color="#455A64"];
+
+    // ---- Client layer ----
+    subgraph cluster_client {
+        label="Client layer (Google Chrome)";
+        style="rounded,dashed"; color="#1565C0"; fontcolor="#1565C0";
+        chrome [label="HTML5 / CSS3 / JS ES6+\nBootstrap 5 · Chart.js · Lucide\nFetch API polling (auto-refresh)", fillcolor="#E3F2FD"];
+    }
+
+    // ---- Presentation / server layer ----
+    subgraph cluster_server {
+        label="C++17 backend  (ProcessMonitoringDashboard)";
+        style="rounded"; color="#2E7D32"; fontcolor="#2E7D32";
+
+        http [label="HttpServer\nPOSIX sockets · accept loop\nthread pool (8 workers)\npoll() + graceful shutdown", fillcolor="#E8F5E9"];
+        routes [label="ApiRoutes (REST router)\n17 JSON endpoints · CSRF guard\nPID validation · static files", fillcolor="#E8F5E9"];
+        service [label="MonitorService (background thread)\n1 Hz sampling · live ring buffer\nSQLite snapshot writer", fillcolor="#E8F5E9"];
+
+        subgraph cluster_monitors {
+            label="Monitoring modules";
+            style="rounded,dashed"; color="#6A1B9A"; fontcolor="#6A1B9A";
+            sysmon [label="SystemMonitor\n/proc/stat (CPU deltas)\n/proc/meminfo · statvfs()\nuname() · /etc/os-release", fillcolor="#F3E5F5"];
+            procmon [label="ProcessMonitor\n/proc/[pid]/{stat,status,statm,cmdline}\nper-process CPU% (utime+stime deltas)\nPID-reuse guard (starttime)", fillcolor="#F3E5F5"];
+            procmgr [label="ProcessManager\nkill(pid, SIGTERM) only\nprotected-list + kernel-thread guard\nEPERM/ESRCH → HTTP 403/404", fillcolor="#F3E5F5"];
+        }
+
+        db [label="DatabaseManager\nSQLite C API (WAL mode)\nmutex-serialized", fillcolor="#FFF3E0"];
+    }
+
+    // ---- Storage / OS layer ----
+    subgraph cluster_os {
+        label="Linux OS (kernel space)";
+        style="rounded,dashed"; color="#C62828"; fontcolor="#C62828";
+        procfs [label="/proc virtual filesystem\n(stat · stat · meminfo · mounts)", fillcolor="#FFEBEE"];
+        syscalls [label="POSIX syscalls\nstatvfs() · kill() · uname()\nsocket/accept/poll", fillcolor="#FFEBEE"];
+        sqlitefile [label="database/monitoring.db\nmonitoring_history\napplication_settings", shape=cylinder, style=filled, fillcolor="#FFF8E1"];
+    }
+
+    chrome -> http [label="HTTP/1.1  127.0.0.1:8080\nGET / POST / DELETE"];
+    http -> routes;
+    routes -> sysmon  [label="/api/cpu /api/memory\n/api/disk /api/resources"];
+    routes -> procmon [label="/api/processes\n/api/process-tree"];
+    routes -> procmgr [label="POST terminate"];
+    routes -> db      [label="/api/history\n/api/settings"];
+    routes -> http [label="static files\ntemplates/ + static/", style=dashed, constraint=false];
+
+    service -> sysmon  [label="update()"];
+    service -> procmon [label="scan()"];
+    service -> db      [label="insertHistory()\nevery sample_interval_sec"];
+    routes -> service  [label="recentPoints()\n(live chart buffer)", style=dashed];
+
+    sysmon  -> procfs  [label="read()"];
+    procmon -> procfs;
+    procmgr -> syscalls [label="kill(SIGTERM)"];
+    sysmon  -> syscalls [label="statvfs()"];
+    db -> sqlitefile;
+    http -> syscalls [style=dashed];
+}

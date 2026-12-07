@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monitoring History · Process Monitoring Dashboard</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to main content</a>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="page-content" tabindex="-1">
+        <header class="topbar" id="topbar"></header>
+
+        <div class="panel">
+            <div class="filter-bar">
+                <label>Range</label>
+                <div class="page-buttons" id="preset-buttons" role="group" aria-label="Select history time range">
+                    <button class="page-btn preset" data-minutes="60">1H</button>
+                    <button class="page-btn preset" data-minutes="360">6H</button>
+                    <button class="page-btn preset active" data-minutes="1440">24H</button>
+                    <button class="page-btn preset" data-minutes="10080">7D</button>
+                    <button class="page-btn preset" data-minutes="0">All</button>
+                </div>
+                <label for="from-input">From</label>
+                <input type="datetime-local" id="from-input" class="control-dark">
+                <label for="to-input">To</label>
+                <input type="datetime-local" id="to-input" class="control-dark">
+                <button class="btn-pmd btn-primary-pmd" id="apply-btn"><i data-lucide="calendar-search"></i> Apply</button>
+                <div style="flex:1"></div>
+                <a class="btn-pmd btn-outline-pmd" id="export-btn" href="#" download>
+                    <i data-lucide="download"></i> Export CSV</a>
+                <button class="btn-pmd btn-danger-pmd" id="clear-btn" data-bs-toggle="modal" data-bs-target="#clearModal">
+                    <i data-lucide="trash-2"></i> Clear History</button>
+            </div>
+        </div>
+
+        <section class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+            <div class="stat-card"><div class="stat-icon accent-primary"><i data-lucide="rows-3"></i></div>
+                <div><div class="stat-value" id="stat-count">–</div><div class="stat-label">Stored Samples</div></div></div>
+            <div class="stat-card"><div class="stat-icon accent-success"><i data-lucide="activity"></i></div>
+                <div><div class="stat-value" id="stat-avg-cpu">–</div><div class="stat-label">Avg CPU</div></div></div>
+            <div class="stat-card"><div class="stat-icon accent-warning"><i data-lucide="trending-up"></i></div>
+                <div><div class="stat-value" id="stat-max-cpu">–</div><div class="stat-label">Peak CPU</div></div></div>
+            <div class="stat-card"><div class="stat-icon accent-purple"><i data-lucide="memory-stick"></i></div>
+                <div><div class="stat-value" id="stat-avg-mem">–</div><div class="stat-label">Avg RAM</div></div></div>
+        </section>
+
+        <div class="panel">
+            <div class="panel-header"><h2><i data-lucide="line-chart"></i> CPU &amp; RAM Over Time (SQLite)</h2>
+                <span class="hint">samples written by the background MonitorService thread</span></div>
+            <div class="panel-body"><div class="chart-box"><canvas id="historyChart"></canvas></div></div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header"><h2><i data-lucide="database"></i> Stored Snapshots (monitoring_history)</h2></div>
+            <div class="table-scroll" id="history-table"></div>
+        </div>
+    </main>
+</div>
+
+<!-- clear history confirmation modal -->
+<div class="modal fade" id="clearModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="display:flex;align-items:center;gap:9px">
+                    <i data-lucide="trash-2" style="color:#F87171;width:20px;height:20px"></i>
+                    Clear Monitoring History
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Delete <strong>all</strong> rows from the <span class="mono">monitoring_history</span> table?</p>
+                <p class="text-secondary" style="font-size:12.5px;margin-bottom:0">
+                    This cannot be undone. New samples will be collected automatically at the
+                    configured sampling interval.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-pmd btn-outline-pmd" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn-pmd btn-danger-pmd" id="clear-confirm-btn"><i data-lucide="trash-2"></i> Delete All</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/lib/bootstrap.bundle.min.js"></script>
+<script src="/static/lib/chart.umd.min.js"></script>
+<script src="/static/lib/lucide.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/history.js"></script>
+</body>
+</html>

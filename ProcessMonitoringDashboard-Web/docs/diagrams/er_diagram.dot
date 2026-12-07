@@ -1,0 +1,40 @@
+digraph ERDiagram {
+    rankdir=LR;
+    graph [fontname="Helvetica", bgcolor="white", nodesep=0.6, ranksep=0.9];
+    node  [fontname="Helvetica", fontsize=11, shape=plaintext];
+    edge  [fontname="Helvetica", fontsize=9, color="#37474F"];
+
+    history [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="#1565C0"><font color="white"><b>monitoring_history</b></font></td></tr>
+        <tr><td align="left"><b>id</b> : INTEGER <i>PK · AUTOINCREMENT</i></td></tr>
+        <tr><td align="left"><b>timestamp</b> : INTEGER <i>NOT NULL (unix epoch)</i></td></tr>
+        <tr><td align="left"><b>cpu_usage</b> : REAL <i>NOT NULL (0-100)</i></td></tr>
+        <tr><td align="left"><b>memory_usage</b> : REAL <i>NOT NULL (0-100)</i></td></tr>
+        <tr><td align="left"><b>total_processes</b> : INTEGER <i>NOT NULL</i></td></tr>
+        <tr><td align="left"><b>running_processes</b> : INTEGER <i>NOT NULL</i></td></tr>
+        <tr><td align="left"><b>sleeping_processes</b> : INTEGER <i>NOT NULL</i></td></tr>
+    </table>>];
+
+    settings [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="#2E7D32"><font color="white"><b>application_settings</b></font></td></tr>
+        <tr><td align="left"><b>id</b> : INTEGER <i>PK · AUTOINCREMENT</i></td></tr>
+        <tr><td align="left"><b>setting_name</b> : TEXT <i>NOT NULL · UNIQUE</i></td></tr>
+        <tr><td align="left"><b>setting_value</b> : TEXT <i>NOT NULL</i></td></tr>
+    </table>>];
+
+    note [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="#6A1B9A"><font color="white"><b>Indexes &amp; rules</b></font></td></tr>
+        <tr><td align="left">idx_history_timestamp ON monitoring_history(timestamp)</td></tr>
+        <tr><td align="left">UNIQUE(setting_name) → upsert via ON CONFLICT</td></tr>
+        <tr><td align="left">Pruning: newest 50,000 snapshots retained</td></tr>
+        <tr><td align="left">Default settings seeded at first start</td></tr>
+        <tr><td align="left">Journal mode: WAL (readers never block writer)</td></tr>
+    </table>>];
+
+    seeded [shape=note, style=filled, fillcolor="#FFF8E1", fontcolor="#37474F",
+             label="Seeded defaults:\lsample_interval_sec = 10\lhistory_enabled = 1\lfrontend_refresh_ms = 2000\lprotected_processes = init,systemd,kthreadd,\lsshd,cron,dbus-daemon,getty\l"];
+
+    settings -> history [label="read every cycle by\nMonitorService thread\n(configures sampling)", style=dashed, fontsize=9];
+    history -> note [style=invis];
+    settings -> seeded [style=dashed];
+}

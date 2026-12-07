@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>System Resources · Process Monitoring Dashboard</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to main content</a>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="page-content" tabindex="-1">
+        <header class="topbar" id="topbar"></header>
+
+        <!-- ============ CPU ============ -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2><i data-lucide="cpu"></i> CPU Utilization (live)</h2>
+                <span class="hint" id="cpu-model-hint"></span>
+            </div>
+            <div class="panel-body">
+                <div class="info-grid" style="margin-bottom:16px">
+                    <div class="info-item"><div class="k">Overall CPU Usage</div>
+                        <div class="v" id="cpu-overall" style="font-size:1.7rem">–</div></div>
+                    <div class="info-item"><div class="k">Cores</div><div class="v" id="cpu-cores">–</div></div>
+                    <div class="info-item"><div class="k">Load Average (1/5/15 min)</div>
+                        <div class="v" id="cpu-load">–</div></div>
+                </div>
+                <div style="margin-bottom:10px" class="meter" id="cpu-meter"><span style="width:0%"></span></div>
+                <div class="per-core-grid" id="per-core-grid"></div>
+                <div class="chart-box" style="margin-top:18px"><canvas id="cpuHistoryChart" role="img" aria-label="Line chart showing CPU utilization over time"></canvas></div>
+                <p class="section-note">CPU history is sampled from successive reads of
+                    <span class="mono">/proc/stat</span> (delta method, same technique as <span class="mono">top</span>).</p>
+            </div>
+        </div>
+
+        <!-- ============ MEMORY ============ -->
+        <div class="grid-2">
+            <div class="panel">
+                <div class="panel-header"><h2><i data-lucide="memory-stick"></i> Memory Utilization (live)</h2></div>
+                <div class="panel-body">
+                    <div class="chart-box-sm"><canvas id="memDonut" role="img" aria-label="Chart showing used and available memory"></canvas></div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-header"><h2><i data-lucide="scroll-text"></i> Memory Breakdown (/proc/meminfo)</h2></div>
+                <div class="panel-body">
+                    <div class="info-grid" id="mem-details"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ DISK ============ -->
+        <div class="panel">
+            <div class="panel-header"><h2><i data-lucide="hard-drive"></i> Disk Utilization (statvfs)</h2>
+                <span class="hint">real filesystems from /proc/self/mounts</span></div>
+            <div class="table-scroll" id="disk-table"></div>
+        </div>
+
+        <!-- ============ SYSTEM INFORMATION ============ -->
+        <div class="panel">
+            <div class="panel-header"><h2><i data-lucide="server"></i> System Information</h2></div>
+            <div class="panel-body">
+                <div class="info-grid" id="system-info-grid"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="/static/lib/chart.umd.min.js"></script>
+<script src="/static/lib/lucide.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/resources.js"></script>
+</body>
+</html>

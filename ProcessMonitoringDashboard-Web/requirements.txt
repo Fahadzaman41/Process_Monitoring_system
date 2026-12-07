@@ -1,0 +1,36 @@
+# =============================================================================
+#  Process Monitoring Dashboard - System Requirements
+# =============================================================================
+#  This is a C++17 project. There are NO Python/pip packages to install.
+#  This file documents the system-level packages required to build and run
+#  the application on Ubuntu 20.04+ / Debian / WSL2 (Ubuntu distribution).
+#
+#  Install everything with:
+#
+#      sudo apt update
+#      sudo apt install -y build-essential cmake git libsqlite3-dev
+#
+#  Package list (one per line, for reference / package managers):
+# ------------------------------------------------------------------------------
+
+# GNU C/C++ compiler (g++ >= 9) and build tools (make, libc headers)
+build-essential
+
+# Cross-platform build system used to configure and build this project
+cmake
+
+# Version control (to clone the repository and push your work to GitHub)
+git
+
+# SQLite development headers + shared library (libsqlite3.so, sqlite3.h)
+libsqlite3-dev
+
+# ----------------------------------------------------------------------------
+# Frontend libraries (Chart.js, Bootstrap 5, Lucide icons) are already VENDORED
+# inside static/lib/ so the web UI works completely offline. No npm install,
+# no CDN access and no Node.js runtime are required.
+#
+# Google Chrome (or any Chromium-based browser) is only needed on the machine
+# you browse from - the web UI targets Chrome. On WSL2 simply open Chrome in
+# Windows and navigate to http://127.0.0.1:8080
+# ----------------------------------------------------------------------------

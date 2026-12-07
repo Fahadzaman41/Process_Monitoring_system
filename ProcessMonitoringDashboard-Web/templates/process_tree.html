@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Process Tree · Process Monitoring Dashboard</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to main content</a>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="page-content" tabindex="-1">
+        <header class="topbar" id="topbar"></header>
+
+        <div class="panel">
+            <div class="filter-bar">
+                <input id="tree-search" class="control-dark" aria-label="Filter process tree by name or process ID" style="flex:1;min-width:220px;max-width:420px"
+                       type="search" placeholder="Filter tree by name or PID..." autocomplete="off">
+                <button class="btn-pmd btn-outline-pmd" id="expand-all-btn"><i data-lucide="chevrons-down"></i> Expand all</button>
+                <button class="btn-pmd btn-outline-pmd" id="collapse-all-btn"><i data-lucide="chevrons-up"></i> Collapse all</button>
+                <div style="flex:1"></div>
+                <button class="btn-pmd btn-outline-pmd" id="tree-refresh-btn"><i data-lucide="refresh-cw"></i> Refresh</button>
+            </div>
+        </div>
+
+        <div class="grid-2" style="grid-template-columns: 1.6fr 1fr">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="git-fork"></i> Parent / Child Hierarchy</h2>
+                    <span class="hint" id="tree-stats"></span>
+                </div>
+                <div class="panel-body" id="tree-container" style="max-height:640px;overflow:auto">
+                    <div class="loading-block"><div class="spinner"></div><div>Building process tree from /proc...</div></div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-header"><h2><i data-lucide="scan-search"></i> Selected Process</h2></div>
+                <div class="panel-body" id="tree-detail">
+                    <p class="text-secondary" style="font-size:13px;margin:0">
+                        Click any node to inspect it. Orphan nodes (missing parents) are shown at
+                        the root level so no process ever disappears from the tree.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="/static/lib/lucide.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/process_tree.js"></script>
+</body>
+</html>

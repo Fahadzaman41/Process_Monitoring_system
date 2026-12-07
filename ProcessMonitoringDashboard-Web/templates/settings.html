@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings · Process Monitoring Dashboard</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to main content</a>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="page-content" tabindex="-1">
+        <header class="topbar" id="topbar"></header>
+
+        <div class="grid-2">
+            <!-- ============ application settings ============ -->
+            <div class="panel">
+                <div class="panel-header"><h2><i data-lucide="settings"></i> Application Settings</h2>
+                    <span class="hint">stored in the SQLite application_settings table</span></div>
+                <div class="panel-body">
+                    <form id="settings-form">
+                        <div style="margin-bottom:16px">
+                            <label for="sample-interval" style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">
+                                History sampling interval (seconds)</label>
+                            <input type="number" class="control-dark" id="sample-interval"
+                                   min="1" max="3600" step="1" style="width:160px">
+                            <p class="section-note">How often the background MonitorService thread writes a
+                                snapshot row into <span class="mono">monitoring_history</span>. Higher values
+                                keep the database small. Range: 1–3600 s. Applies from the next cycle.</p>
+                        </div>
+
+                        <div style="margin-bottom:16px">
+                            <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13.5px;font-weight:600">
+                                <input type="checkbox" id="history-enabled"> Enable history collection
+                            </label>
+                            <p class="section-note">When disabled the backend stops writing samples but the
+                                live dashboard keeps working.</p>
+                        </div>
+
+                        <div style="margin-bottom:16px">
+                            <label for="refresh-ms" style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">
+                                Frontend auto-refresh interval (ms)</label>
+                            <input type="number" class="control-dark" id="refresh-ms"
+                                   min="500" max="60000" step="100" style="width:160px">
+                            <p class="section-note">How often the browser polls the REST API
+                                (Fetch API). Range: 500–60000 ms. Reload the page to apply.</p>
+                        </div>
+
+                        <div style="margin-bottom:18px">
+                            <label for="protected-list" style="font-size:13px;font-weight:600;display:block;margin-bottom:6px">
+                                Protected process names (comma-separated)</label>
+                            <textarea class="control-dark" id="protected-list" rows="3"
+                                      style="width:100%;resize:vertical"></textarea>
+                            <p class="section-note">Processes with these names can never be terminated
+                                from the dashboard, regardless of who owns them.</p>
+                        </div>
+
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <button type="submit" class="btn-pmd btn-primary-pmd" id="save-btn">
+                                <i data-lucide="save"></i> Save Settings</button>
+                            <button type="button" class="btn-pmd btn-outline-pmd" id="test-btn">
+                                <i data-lucide="plug-zap"></i> Test Connection</button>
+                            <span id="save-status" class="text-secondary" style="font-size:12.5px"></span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ============ server info ============ -->
+            <div>
+                <div class="panel">
+                    <div class="panel-header"><h2><i data-lucide="server"></i> Backend Status</h2></div>
+                    <div class="panel-body">
+                        <div class="info-grid" id="backend-info"></div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><h2><i data-lucide="shield-check"></i> Security Notes</h2></div>
+                    <div class="panel-body" style="font-size:13px;color:var(--secondary);line-height:1.65">
+                        <ul style="margin:0;padding-left:18px">
+                            <li>The server binds to <span class="mono">127.0.0.1</span> only — no external network access.</li>
+                            <li>State-changing endpoints require the <span class="mono">X-Requested-With</span> CSRF header and a same-origin check.</li>
+                            <li>Every PID is validated; termination only sends <span class="mono">SIGTERM</span> via <span class="mono">kill()</span>.</li>
+                            <li>No shell is ever spawned — <span class="mono">system()</span> and <span class="mono">popen()</span> are not used anywhere.</li>
+                            <li>Starting the server as root is refused unless <span class="mono">--allow-root</span> is passed.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="/static/lib/lucide.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/settings.js"></script>
+</body>
+</html>

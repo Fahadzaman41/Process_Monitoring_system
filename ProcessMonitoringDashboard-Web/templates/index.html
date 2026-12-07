@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard · Process Monitoring Dashboard</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to main content</a>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="page-content" tabindex="-1">
+        <header class="topbar" id="topbar"></header>
+
+        <!-- ============ statistic cards (real /proc data) ============ -->
+        <section class="cards-grid" id="cards">
+            <a class="stat-card stat-card-link" href="/processes">
+                <div class="stat-icon accent-primary"><i data-lucide="list"></i></div>
+                <div><div class="stat-value" id="card-total">–</div><div class="stat-label">Total Processes</div>
+                    <div class="stat-sub">visible in /proc · View details</div></div>
+            </a>
+            <a class="stat-card stat-card-link" href="/processes?state=R">
+                <div class="stat-icon accent-success"><i data-lucide="play"></i></div>
+                <div><div class="stat-value" id="card-running">–</div><div class="stat-label">Running Processes</div>
+                    <div class="stat-sub">state R · View details</div></div>
+            </a>
+            <a class="stat-card stat-card-link" href="/processes?state=S">
+                <div class="stat-icon accent-purple"><i data-lucide="moon"></i></div>
+                <div><div class="stat-value" id="card-sleeping">–</div><div class="stat-label">Sleeping Processes</div>
+                    <div class="stat-sub">state S · View details</div></div>
+            </a>
+            <a class="stat-card stat-card-link" href="/processes?state=T">
+                <div class="stat-icon accent-warning"><i data-lucide="circle-pause"></i></div>
+                <div><div class="stat-value" id="card-stopped">–</div><div class="stat-label">Stopped Processes</div>
+                    <div class="stat-sub">state T · View details</div></div>
+            </a>
+            <div class="stat-card"><div class="stat-icon accent-danger"><i data-lucide="cpu"></i></div>
+                <div><div class="stat-value" id="card-cpu">–</div><div class="stat-label">CPU Usage</div>
+                    <div class="stat-sub" id="card-cpu-sub">–</div></div></div>
+            <div class="stat-card"><div class="stat-icon accent-primary"><i data-lucide="memory-stick"></i></div>
+                <div><div class="stat-value" id="card-ram">–</div><div class="stat-label">RAM Usage</div>
+                    <div class="stat-sub">of total memory</div></div></div>
+            <div class="stat-card"><div class="stat-icon accent-purple"><i data-lucide="database"></i></div>
+                <div><div class="stat-value" id="card-mem-total">–</div><div class="stat-label">Total Memory</div>
+                    <div class="stat-sub">MemTotal</div></div></div>
+            <div class="stat-card"><div class="stat-icon accent-success"><i data-lucide="hard-drive"></i></div>
+                <div><div class="stat-value" id="card-mem-avail">–</div><div class="stat-label">Available Memory</div>
+                    <div class="stat-sub">MemAvailable</div></div></div>
+        </section>
+
+        <!-- ============ utilization history charts ============ -->
+        <div class="grid-2">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="activity"></i> CPU Utilization History</h2>
+                    <span class="hint">last ~2 minutes, sampled by the C++ backend</span>
+                </div>
+                <div class="panel-body"><div class="chart-box"><canvas id="cpuChart" role="img" aria-label="Line chart showing recent CPU utilization"></canvas></div></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="memory-stick"></i> RAM Utilization History</h2>
+                    <span class="hint">last ~2 minutes, sampled by the C++ backend</span>
+                </div>
+                <div class="panel-body"><div class="chart-box"><canvas id="memChart" role="img" aria-label="Line chart showing recent RAM utilization"></canvas></div></div>
+            </div>
+        </div>
+
+        <!-- ============ process distribution + top consumers ============ -->
+        <div class="grid-3">
+            <div class="panel">
+                <div class="panel-header"><h2><i data-lucide="pie-chart"></i> Process States</h2></div>
+                <div class="panel-body"><div class="chart-box-sm"><canvas id="statesChart" role="img" aria-label="Chart showing the distribution of process states"></canvas></div></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header"><h2><i data-lucide="flame"></i> Top 5 CPU Consumers</h2></div>
+                <div class="panel-body"><div class="chart-box-sm"><canvas id="topCpuChart" role="img" aria-label="Bar chart showing the five processes using the most CPU"></canvas></div></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header"><h2><i data-lucide="gauge"></i> Top 5 Memory Consumers</h2></div>
+                <div class="panel-body"><div class="chart-box-sm"><canvas id="topMemChart" role="img" aria-label="Bar chart showing the five processes using the most memory"></canvas></div></div>
+            </div>
+        </div>
+
+        <!-- ============ system identity strip ============ -->
+        <div class="panel">
+            <div class="panel-header"><h2><i data-lucide="server"></i> System Identity</h2>
+                <span class="hint">read from /proc, uname() and /etc/os-release</span></div>
+            <div class="panel-body">
+                <div class="info-grid" id="system-info">
+                    <div class="loading-block" style="grid-column:1/-1">…</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="/static/lib/chart.umd.min.js"></script>
+<script src="/static/lib/lucide.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

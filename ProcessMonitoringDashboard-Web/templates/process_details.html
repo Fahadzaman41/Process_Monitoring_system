@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Process Details · Process Monitoring Dashboard</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to main content</a>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="page-content" tabindex="-1">
+        <header class="topbar" id="topbar"></header>
+
+        <div id="detail-container">
+            <div class="loading-block"><div class="spinner"></div><div>Reading /proc for process details...</div></div>
+        </div>
+    </main>
+</div>
+
+<!-- terminate confirmation modal -->
+<div class="modal fade" id="terminateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="display:flex;align-items:center;gap:9px">
+                    <i data-lucide="shield-alert" style="color:#F87171;width:20px;height:20px"></i>
+                    Confirm Process Termination
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="terminate-message"></p>
+                <p class="text-secondary" style="font-size:12.5px;margin-bottom:0">
+                    SIGTERM is validated server-side: protected system processes, kernel threads
+                    and the dashboard itself are refused automatically.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-pmd btn-outline-pmd" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn-pmd btn-danger-pmd" id="terminate-confirm-btn">
+                    <i data-lucide="square"></i> Terminate Process
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/lib/bootstrap.bundle.min.js"></script>
+<script src="/static/lib/lucide.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/process_details.js"></script>
+</body>
+</html>

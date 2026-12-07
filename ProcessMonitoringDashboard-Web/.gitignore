@@ -1,0 +1,33 @@
+# Build directories
+build/
+build-*/
+cmake-build-*/
+
+# Object / binary artifacts
+*.o
+*.obj
+*.so
+*.a
+*.out
+ProcessMonitoringDashboard
+ProcessMonitoringDashboard.exe
+
+# SQLite database (created at runtime, never committed)
+database/*
+!database/.gitkeep
+
+# Logs
+*.log
+*.db-journal
+*.db-wal
+*.db-shm
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

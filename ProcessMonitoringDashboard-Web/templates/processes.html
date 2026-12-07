@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Running Processes · Process Monitoring Dashboard</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/lib/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#page-content">Skip to main content</a>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main" id="page-content" tabindex="-1">
+        <header class="topbar" id="topbar"></header>
+
+        <div class="panel">
+            <div class="filter-bar">
+                <div style="position:relative;flex:1;min-width:220px;max-width:420px">
+                    <input id="search-input" class="control-dark" aria-label="Search processes by process ID, name, or user" style="width:100%;padding-left:34px"
+                           type="search" placeholder="Search by PID, name or user..." autocomplete="off">
+                    <i data-lucide="search" style="position:absolute;left:11px;top:10px;width:15px;height:15px;color:#64748B"></i>
+                </div>
+                <label for="state-filter">State</label>
+                <select id="state-filter" class="control-dark">
+                    <option value="all">All states</option>
+                    <option value="R">Running (R)</option>
+                    <option value="S">Sleeping (S)</option>
+                    <option value="D">Disk sleep (D)</option>
+                    <option value="T">Stopped (T)</option>
+                    <option value="Z">Zombie (Z)</option>
+                    <option value="I">Idle kernel (I)</option>
+                </select>
+                <label for="page-size">Rows</label>
+                <select id="page-size" class="control-dark">
+                    <option>25</option><option selected>50</option><option>100</option><option>200</option>
+                </select>
+                <div style="flex:1"></div>
+                <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer">
+                    <input type="checkbox" id="auto-refresh" checked> Auto-refresh
+                </label>
+                <button class="btn-pmd btn-outline-pmd" id="refresh-btn"><i data-lucide="refresh-cw"></i> Refresh</button>
+            </div>
+
+            <div class="table-scroll" id="table-container"></div>
+
+            <div class="pagination-row">
+                <span class="page-info" id="page-info"></span>
+                <div class="page-buttons" id="page-buttons"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- terminate confirmation modal -->
+<div class="modal fade" id="terminateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style="display:flex;align-items:center;gap:9px">
+                    <i data-lucide="shield-alert" style="color:#F87171;width:20px;height:20px"></i>
+                    Confirm Process Termination
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="terminate-message" style="margin-bottom:8px"></p>
+                <p class="text-secondary" style="font-size:12.5px;margin-bottom:0">
+                    The C++ backend will send <strong>SIGTERM</strong> to this PID. Protected system
+                    processes and kernel threads are refused automatically, and no shell commands
+                    are ever executed.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-pmd btn-outline-pmd" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn-pmd btn-danger-pmd" id="terminate-confirm-btn">
+                    <i data-lucide="square"></i> Terminate Process
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/lib/bootstrap.bundle.min.js"></script>
+<script src="/static/lib/lucide.min.js"></script>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/processes.js"></script>
+</body>
+</html>
